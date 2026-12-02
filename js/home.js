@@ -1,5 +1,5 @@
 // joseteo.github.io home: nav reveal on scroll, theme switch, citation highlighting, mobile menu,
-// section reveal, the interview assistant loader and the contact form. No dependencies.
+// section reveal, the interview assistant card and the contact form. No dependencies.
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -79,10 +79,8 @@
     targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
   }
 
-  // Interview assistant: hidden unless interview/chat-config.json enables it (the kill switch). Its scripts
-  // and knowledge set load only when the visitor opens it.
-  var ivBtn = document.getElementById('interview-btn');
-  var ivReady = null;
+  // Interview assistant: the hero card shows the sources list until interview/chat-config.json enables
+  // the assistant (the kill switch); then its scripts and knowledge set load and the card gains the Ask tab.
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -92,18 +90,16 @@
       document.head.appendChild(s);
     });
   }
-  if (ivBtn && window.fetch && window.Promise && typeof HTMLDialogElement === 'function') {
+  if (document.getElementById('ask') && window.fetch && window.Promise) {
     fetch('interview/chat-config.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cfg) {
-        if (!cfg || cfg.enabled !== true) return;
-        ivBtn.hidden = false;
-        ivBtn.addEventListener('click', function () {
-          ivReady = ivReady || loadScript('js/interview/retrieval.js').then(function () { return loadScript('js/interview/panel.js'); });
-          ivReady.then(function () { window.TeoInterview.open(ivBtn); }, function () { ivReady = null; });
-        });
+        if (!cfg || cfg.enabled !== true) return null;
+        return loadScript('js/interview/retrieval.js')
+          .then(function () { return loadScript('js/interview/panel.js'); })
+          .then(function () { return window.TeoInterview.init(); });
       })
-      .catch(function () { /* assistant stays hidden */ });
+      .catch(function () { /* the card keeps the sources list */ });
   }
 
   // Contact form: submit in place, fall back to a normal POST without JS.

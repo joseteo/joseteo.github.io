@@ -220,7 +220,7 @@
     }
     var hits = search(index, query);
     var best = hits.length ? hits[0].score : 0;
-    trace.steps.push({ step: 'search', top: hits.slice(0, 5) });
+    trace.steps.push({ step: 'search', top: hits.slice(0, 5), all: hits });
     var cover = coverage(index, queryWords(query));
     var name = unknownName(index, query);
     var inScope = best >= SCOPE_MIN && cover >= COVER_MIN && !name;

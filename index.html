@@ -56,10 +56,85 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
   </button>
   <div class="hero-in">
-    <div class="hero-main">
+    <div class="hero-head">
       <h1 class="name" id="hero-name">Teo Lorente</h1>
       <p class="fullname">José Teodosio Lorente Vallecillos. Based in Spain, working remote. MSc in Artificial Intelligence and Data Engineering, 2026.</p>
+    </div>
 
+    <aside class="ask" id="ask" aria-label="Ask about Teo's work, and the sources behind each claim">
+      <div class="ask-head" id="ask-head" hidden>
+        <h2 class="ask-title">Ask about Teo's work</h2>
+        <div class="ask-tabs" id="ask-tabs" role="tablist" aria-label="Ask or sources">
+          <button class="ask-tab" type="button" role="tab" id="tab-ask" aria-controls="ask-panel" aria-selected="true">Ask</button>
+          <button class="ask-tab" type="button" role="tab" id="tab-src" aria-controls="src-panel" aria-selected="false" tabindex="-1">Sources</button>
+        </div>
+      </div>
+
+      <div class="ask-panel" id="ask-panel" hidden>
+        <p class="iv-notice" id="iv-notice">An automated assistant, not Teo. It quotes approved passages from his CV and this site, found by search. No AI writes the answers.</p>
+        <div class="iv-log" id="iv-log" role="log" aria-label="Questions and answers"></div>
+        <div class="iv-suggest" id="iv-suggest">
+          <button class="iv-chip" type="button">Has he shipped AI on devices?</button>
+          <button class="iv-chip" type="button">Has he built AI agents?</button>
+          <button class="iv-chip" type="button">Has he fine-tuned a model?</button>
+        </div>
+        <form class="iv-form" id="iv-form">
+          <label class="vh" for="iv-q">Your question about Teo's work</label>
+          <input class="iv-input" id="iv-q" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about his jobs, projects or skills" aria-describedby="iv-notice" disabled>
+          <button class="btn btn-sm" type="submit" disabled>Ask</button>
+        </form>
+        <p class="iv-foot" id="iv-foot">Your questions stay in this tab. Nothing is sent or stored</p>
+      </div>
+
+      <div class="src-panel" id="src-panel">
+        <h2 class="rail-title" id="rail-title">Sources and experience</h2>
+        <p class="rail-sub">Each number in the text points to the job or project behind it</p>
+        <ol class="sources">
+          <li class="src" id="src-1" data-src="1">
+            <span class="cite cite-static" aria-hidden="true">1</span>
+            <div>
+              <p class="src-name">Devera, AI &amp; Data Engineer</p>
+              <p class="src-detail">Sep 2025 to Jan 2026. Sole engineer: pipelines, cloud, RAG on AWS, expansion to 8 European countries.</p>
+              <a class="src-link" href="#exp-devera">Experience</a>
+            </div>
+          </li>
+          <li class="src" id="src-2" data-src="2">
+            <span class="cite cite-static" aria-hidden="true">2</span>
+            <div>
+              <p class="src-name">Remote Care Partners, AI &amp; ML Engineer</p>
+              <p class="src-detail">Sep 2024 to Sep 2025. Risk model at 92% F1. On-device NPU AI in US care homes.</p>
+              <a class="src-link" href="#exp-rcp">Experience</a>
+            </div>
+          </li>
+          <li class="src" id="src-3" data-src="3">
+            <span class="cite cite-static" aria-hidden="true">3</span>
+            <div>
+              <p class="src-name">Remote Care Partners, intern</p>
+              <p class="src-detail">Mar to Aug 2024. ML pipelines for healthcare data, 45% lower processing latency.</p>
+              <a class="src-link" href="#exp-rcp-intern">Experience</a>
+            </div>
+          </li>
+          <li class="src" id="src-4" data-src="4">
+            <span class="cite cite-static" aria-hidden="true">4</span>
+            <div>
+              <p class="src-name">DreamCarGarage.app</p>
+              <p class="src-detail">May to Aug 2026. Live AI product, fine-tuned model in 2 GB of server RAM.</p>
+              <a class="src-link" href="#ai-dcg">AI work</a>
+            </div>
+          </li>
+          <li class="src" id="src-5" data-src="5">
+            <span class="cite cite-static" aria-hidden="true">5</span>
+            <div>
+              <p class="src-name">GAIA Benchmark AI Agent</p>
+              <p class="src-detail">2025. 90% on GAIA, Hugging Face AI Agents course top 500.</p>
+              <a class="src-link" href="#ai-gaia">AI work</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </aside>
+
+    <div class="hero-body">
       <ul class="roles">
         <li class="role">
           <h2 class="role-name">Artificial Intelligence Engineer</h2>
@@ -81,58 +156,10 @@
 
       <div class="cta">
         <a class="btn" href="assets/cv/CV_Jose_Teodosio_Lorente_Vallecillos.pdf" download>Download CV</a>
-        <button class="btn btn-ghost" type="button" id="interview-btn" aria-haspopup="dialog" aria-controls="interview" hidden>Interview me</button>
         <a class="link" href="https://github.com/joseteo" rel="noopener noreferrer">GitHub</a>
         <a class="link" href="https://www.linkedin.com/in/joseteodosiolorente" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-
-    <aside class="rail" aria-labelledby="rail-title">
-      <h2 class="rail-title" id="rail-title">Sources and experience</h2>
-      <p class="rail-sub">Each number in the text points to the job or project behind it</p>
-      <ol class="sources">
-        <li class="src" id="src-1" data-src="1">
-          <span class="cite cite-static" aria-hidden="true">1</span>
-          <div>
-            <p class="src-name">Devera, AI &amp; Data Engineer</p>
-            <p class="src-detail">Sep 2025 to Jan 2026. Sole engineer: pipelines, cloud, RAG on AWS, expansion to 8 European countries.</p>
-            <a class="src-link" href="#exp-devera">Experience</a>
-          </div>
-        </li>
-        <li class="src" id="src-2" data-src="2">
-          <span class="cite cite-static" aria-hidden="true">2</span>
-          <div>
-            <p class="src-name">Remote Care Partners, AI &amp; ML Engineer</p>
-            <p class="src-detail">Sep 2024 to Sep 2025. Risk model at 92% F1. On-device NPU AI in US care homes.</p>
-            <a class="src-link" href="#exp-rcp">Experience</a>
-          </div>
-        </li>
-        <li class="src" id="src-3" data-src="3">
-          <span class="cite cite-static" aria-hidden="true">3</span>
-          <div>
-            <p class="src-name">Remote Care Partners, intern</p>
-            <p class="src-detail">Mar to Aug 2024. ML pipelines for healthcare data, 45% lower processing latency.</p>
-            <a class="src-link" href="#exp-rcp-intern">Experience</a>
-          </div>
-        </li>
-        <li class="src" id="src-4" data-src="4">
-          <span class="cite cite-static" aria-hidden="true">4</span>
-          <div>
-            <p class="src-name">DreamCarGarage.app</p>
-            <p class="src-detail">May to Aug 2026. Live AI product, fine-tuned model in 2 GB of server RAM.</p>
-            <a class="src-link" href="#ai-dcg">AI work</a>
-          </div>
-        </li>
-        <li class="src" id="src-5" data-src="5">
-          <span class="cite cite-static" aria-hidden="true">5</span>
-          <div>
-            <p class="src-name">GAIA Benchmark AI Agent</p>
-            <p class="src-detail">2025. 90% on GAIA, Hugging Face AI Agents course top 500.</p>
-            <a class="src-link" href="#ai-gaia">AI work</a>
-          </div>
-        </li>
-      </ol>
-    </aside>
   </div>
 </section>
 
@@ -328,26 +355,5 @@
   </div>
 </footer>
 
-<dialog class="iv" id="interview" aria-labelledby="iv-title" aria-describedby="iv-notice">
-  <div class="iv-head">
-    <h2 class="iv-title" id="iv-title">Ask about Teo's work</h2>
-    <button class="icon-btn" type="button" data-iv-close aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <p class="iv-notice" id="iv-notice">You are using an automated assistant, not talking to Teo. It answers by quoting approved passages from his CV and this site, found by search; no AI writes the answers in this mode. Check the linked sources.</p>
-  <div class="iv-log" id="iv-log" role="log" aria-label="Questions and answers"></div>
-  <div class="iv-suggest" id="iv-suggest">
-    <button class="iv-chip" type="button">What did Teo build at Devera?</button>
-    <button class="iv-chip" type="button">Has he shipped AI on devices?</button>
-    <button class="iv-chip" type="button">Which certificates does he hold?</button>
-  </div>
-  <form class="iv-form" id="iv-form">
-    <label class="vh" for="iv-q">Your question</label>
-    <input class="iv-input" id="iv-q" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about his jobs, projects or skills" disabled>
-    <button class="btn btn-sm" type="submit" disabled>Ask</button>
-  </form>
-  <p class="iv-foot" id="iv-foot">Your questions stay in this tab. Nothing is sent or stored</p>
-</dialog>
 </body>
 </html>
