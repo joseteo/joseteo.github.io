@@ -19,15 +19,80 @@
   var index = null;
   var owner = [];
   var loading = null;
-  // The example is a real retrieval run, labelled as an example; its passages come from the same index.
-  var EXAMPLE = 'What did he build at Devera?';
-  var wide = window.matchMedia ? window.matchMedia('(min-width:1101px)') : { matches: true };
-
-  var TOPIC_LABEL = {
-    availability: 'his availability', 'notice-period': 'his notice period', relocation: 'relocation',
-    'work-mode': 'remote, hybrid or on-site work', 'work-authorization': 'work authorisation',
-    references: 'references', 'looking-for': 'the role he is looking for'
+  var ROOT = window.TeoRoot || '';
+  var ES = document.documentElement.lang === 'es';
+  // Interface strings. The passages themselves are quoted word for word from the CV, which is in English,
+  // so the Spanish page says so instead of showing translations Teo has not approved.
+  var L = ES ? {
+    example: 'Ejemplo', exampleQ: '¿Qué construyó en Devera?', foot: 'Tus preguntas se quedan en esta pestaña. No se envía ni se guarda nada.',
+    quoted: 'Citado de su CV y de esta web, en inglés', retrieved: 'Extraído de ', contact: 'Contactar con Teo',
+    pay: 'El sueldo lo habla Teo directamente.', personal: 'Teo no publica datos personales en esta web, y este asistente solo conoce su trabajo.',
+    askTeo: function (t) { return 'Sobre ' + t + ' responde Teo en persona.'; },
+    blocked: 'Este asistente solo habla del trabajo de Teo. Prueba con sus empleos, proyectos, habilidades o estudios.',
+    none: 'Eso no aparece en el CV de Teo ni en esta web. Prueba con sus empleos, proyectos, habilidades o estudios, o pregúntale directamente.',
+    ready: 'Listo para tus preguntas', sub: function (n) { return n + ' pasajes aprobados, un punto cada uno'; },
+    checking: 'Comprobando la pregunta', searching: function (n) { return 'Buscando en ' + n + ' pasajes'; },
+    nQuoted: function (k, n) { return k + ' de ' + n + ' pasajes citados'; }, own: 'Respuesta del propio Teo',
+    onlyTeo: 'Esto solo lo responde Teo', notWork: 'No es una pregunta sobre su trabajo', notIn: 'No está en las fuentes',
+    how: 'Cómo se encontró esta respuesta',
+    blockStep: 'La pregunta coincidió con la lista de bloqueo, así que no se buscó nada.',
+    topicStep: function (t) { return 'La pregunta trata de ' + t + ', algo que solo responde Teo.'; },
+    noTopicStep: 'No es una pregunta que solo responda Teo (sueldo, disponibilidad, datos personales y similares).',
+    ownYes: 'Teo ha escrito y aprobado su propia respuesta sobre esto.', ownNo: 'Teo no ha escrito una respuesta sobre esto.',
+    searched: function (n) { return 'Búsqueda en ' + n + ' pasajes aprobados (BM25). Mejores resultados:'; }, noneFound: ' ninguno.',
+    score: 'puntuación',
+    scope: function (pass, cover, minCover, best, minBest, name) {
+      return 'Comprobación de alcance ' + (pass ? 'superada' : 'no superada') + ': el ' + cover + '% de las palabras clave está en las fuentes (hace falta el ' +
+        minCover + '%), mejor puntuación ' + best + ' (hace falta ' + minBest + ')' + (name ? ', y "' + name + '" no aparece en ninguna fuente' : '') + '.';
+    },
+    kept: function (k, r) { return 'Se conservaron ' + k + ' pasaje' + (k === 1 ? '' : 's') + ' dentro del ' + r + '% de la mejor puntuación, citados palabra por palabra.'; },
+    noModel: 'No se usó ningún modelo de lenguaje. Nada salió de esta pestaña.',
+    topicLabel: { availability: 'su disponibilidad', 'notice-period': 'su preaviso', relocation: 'un traslado',
+      'work-mode': 'trabajo en remoto, híbrido o presencial', 'work-authorization': 'su permiso de trabajo',
+      references: 'referencias', 'looking-for': 'el puesto que busca' },
+    topicName: { salary: 'el sueldo', personal: 'datos personales', availability: 'la disponibilidad', 'notice-period': 'el preaviso',
+      relocation: 'un traslado', 'work-mode': 'el trabajo en remoto o presencial', 'work-authorization': 'el permiso de trabajo',
+      references: 'referencias', 'looking-for': 'el puesto que busca', motivation: 'su motivación', strengths: 'sus puntos fuertes',
+      'working-style': 'su forma de trabajar' },
+    that: 'eso'
+  } : {
+    example: 'Example', exampleQ: 'What did he build at Devera?', foot: 'Your questions stay in this tab. Nothing is sent or stored.',
+    quoted: 'Quoted from Teo\'s CV and this site', retrieved: 'Retrieved from ', contact: 'Contact Teo',
+    pay: 'Pay is something Teo discusses directly.', personal: 'Teo keeps personal details off this site, and this assistant only knows his work.',
+    askTeo: function (t) { return 'Teo answers questions about ' + t + ' himself.'; },
+    blocked: 'This assistant only talks about Teo\'s work. Try his jobs, projects, skills or education.',
+    none: 'That is not in Teo\'s CV or on this site. Try his jobs, projects, skills or education, or ask him directly.',
+    ready: 'Ready. Ask about his work', sub: function (n) { return n + ' approved passages, one dot each'; },
+    checking: 'Checking the question', searching: function (n) { return 'Searching ' + n + ' passages'; },
+    nQuoted: function (k, n) { return k + ' of ' + n + ' passages quoted'; }, own: 'Teo\'s own answer',
+    onlyTeo: 'Only Teo answers this', notWork: 'Not a question about his work', notIn: 'Not in the sources',
+    how: 'How this answer was found',
+    blockStep: 'The question matched the blocklist, so nothing was searched.',
+    topicStep: function (t) { return 'The question is about ' + t + ', which only Teo answers.'; },
+    noTopicStep: 'Not a question only Teo answers (pay, availability, personal details and similar).',
+    ownYes: 'Teo has written and approved his own answer on this.', ownNo: 'Teo has not written an answer on this.',
+    searched: function (n) { return 'Searched ' + n + ' approved passages (BM25). Best matches:'; }, noneFound: ' none.',
+    score: 'score',
+    scope: function (pass, cover, minCover, best, minBest, name) {
+      return 'Scope check ' + (pass ? 'passed' : 'failed') + ': ' + cover + '% of the key words are in the sources (needs ' +
+        minCover + '%), best score ' + best + ' (needs ' + minBest + ')' + (name ? ', and "' + name + '" is not in any source' : '') + '.';
+    },
+    kept: function (k, r) { return 'Kept ' + k + ' passage' + (k === 1 ? '' : 's') + ' within ' + r + '% of the best score, quoted word for word.'; },
+    noModel: 'No language model was used. Nothing left this tab.',
+    topicLabel: { availability: 'his availability', 'notice-period': 'his notice period', relocation: 'relocation',
+      'work-mode': 'remote, hybrid or on-site work', 'work-authorization': 'work authorisation',
+      references: 'references', 'looking-for': 'the role he is looking for' },
+    topicName: { salary: 'pay', personal: 'personal details', availability: 'availability', 'notice-period': 'notice period',
+      relocation: 'relocation', 'work-mode': 'remote or on-site work', 'work-authorization': 'work authorisation',
+      references: 'references', 'looking-for': 'the role he wants', motivation: 'motivation', strengths: 'strengths',
+      'working-style': 'working style' },
+    that: 'that'
   };
+  // The example is a real retrieval run, labelled as an example; its passages come from the same index.
+  var EXAMPLE = L.exampleQ;
+  // Passage links are site-relative ("project-pages/..."); in-page anchors stay as they are.
+  function siteUrl(u) { return !u || u.charAt(0) === '#' ? u : ROOT + u; }
+  var wide = window.matchMedia ? window.matchMedia('(min-width:1101px)') : { matches: true };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -48,16 +113,15 @@
   function load() {
     if (loading) return loading;
     loading = Promise.all([
-      jsonl('interview/knowledge/facts.jsonl'),
-      jsonl('interview/knowledge/owner-answers.jsonl'),
-      fetch('interview/chat-config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+      jsonl(ROOT + 'interview/knowledge/facts.jsonl'),
+      jsonl(ROOT + 'interview/knowledge/owner-answers.jsonl'),
+      fetch(ROOT + 'interview/chat-config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
     ]).then(function (all) {
       // Only passages and answers Teo has approved ever reach the visitor.
       index = R.build(all[0].filter(function (p) { return p.approved === true; }));
       owner = all[1].filter(function (o) { return o.approved === true && String(o.text || '').trim(); });
-      if (all[2] && typeof all[2].evalNote === 'string') {
-        foot.textContent = 'Your questions stay in this tab. Nothing is sent or stored. ' + all[2].evalNote;
-      }
+      var note = all[2] && all[2][ES ? 'evalNoteEs' : 'evalNote'];
+      if (typeof note === 'string') foot.textContent = L.foot + ' ' + note;
       input.disabled = false;
       submit.disabled = false;
     }).catch(function () {
@@ -73,7 +137,7 @@
 
   function contactLine(text) {
     var p = el('p', 'iv-msg', text + ' ');
-    var a = el('a', null, 'Contact Teo');
+    var a = el('a', null, L.contact);
     a.href = '#contact';
     p.appendChild(a);
     return p;
@@ -88,14 +152,15 @@
       res.items.forEach(function (it, i) {
         var li = el('li', 'iv-card');
         li.appendChild(el('span', 'cite cite-static', String(i + 1)));
-        li.appendChild(el('p', 'iv-text', it.p.text));
+        var txt = li.appendChild(el('p', 'iv-text', it.p.text));
         var src = el('a', 'iv-src', it.p.source);
-        src.href = it.p.url;
+        if (ES) { txt.lang = 'en'; src.lang = 'en'; }
+        src.href = siteUrl(it.p.url);
         li.appendChild(src);
         // The exact document and place the passage was retrieved from.
-        var from = el('p', 'iv-doc', 'Retrieved from ');
+        var from = el('p', 'iv-doc', L.retrieved);
         var doc = el(it.p.doc_url ? 'a' : 'span', null, it.p.doc);
-        if (it.p.doc_url) doc.href = it.p.doc_url;
+        if (it.p.doc_url) doc.href = siteUrl(it.p.doc_url);
         from.appendChild(doc);
         from.appendChild(document.createTextNode(', ' + it.p.loc));
         li.appendChild(from);
@@ -104,34 +169,28 @@
       });
       a.appendChild(ol);
     } else if (res.kind === 'owner') {
-      a.appendChild(el('p', 'iv-text', res.answer.text));
+      var own = a.appendChild(el('p', 'iv-text', res.answer.text));
+      if (ES) own.lang = 'en';
     } else if (res.kind === 'salary') {
-      a.appendChild(contactLine('Pay is something Teo discusses directly.'));
+      a.appendChild(contactLine(L.pay));
     } else if (res.kind === 'ask-teo' && res.topic === 'personal') {
-      a.appendChild(contactLine('Teo keeps personal details off this site, and this assistant only knows his work.'));
+      a.appendChild(contactLine(L.personal));
     } else if (res.kind === 'ask-teo') {
-      a.appendChild(contactLine('Teo answers questions about ' + (TOPIC_LABEL[res.topic] || 'that') + ' himself.'));
+      a.appendChild(contactLine(L.askTeo(L.topicLabel[res.topic] || L.that)));
     } else if (res.kind === 'blocked') {
-      a.appendChild(el('p', 'iv-msg', 'This assistant only talks about Teo\'s work. Try his jobs, projects, skills or education.'));
+      a.appendChild(el('p', 'iv-msg', L.blocked));
     } else {
-      a.appendChild(contactLine('That is not in Teo\'s CV or on this site. Try his jobs, projects, skills or education, or ask him directly.'));
+      a.appendChild(contactLine(L.none));
     }
     if (res.trace) a.appendChild(traceView(res));
     return a;
   }
 
-  var TOPIC_NAME = {
-    salary: 'pay', personal: 'personal details', availability: 'availability', 'notice-period': 'notice period',
-    relocation: 'relocation', 'work-mode': 'remote or on-site work', 'work-authorization': 'work authorisation',
-    references: 'references', 'looking-for': 'the role he wants', motivation: 'motivation', strengths: 'strengths',
-    'working-style': 'working style'
-  };
-
   // "How this answer was found": the steps that actually ran, taken from the retrieval trace.
   function traceView(res) {
     var t = res.trace;
     var d = el('details', 'iv-trace');
-    d.appendChild(el('summary', null, 'How this answer was found'));
+    d.appendChild(el('summary', null, L.how));
     var ol = el('ol', 'iv-steps');
     function step(text, sub) {
       var li = el('li', null, text);
@@ -139,30 +198,26 @@
       ol.appendChild(li);
     }
     t.steps.forEach(function (s) {
-      if (s.step === 'blocklist' && s.matched) step('The question matched the blocklist, so nothing was searched.');
+      if (s.step === 'blocklist' && s.matched) step(L.blockStep);
       if (s.step === 'topics') {
-        step(s.topic
-          ? 'The question is about ' + TOPIC_NAME[s.topic] + ', which only Teo answers.'
-          : 'Not a question only Teo answers (pay, availability, personal details and similar).');
+        step(s.topic ? L.topicStep(L.topicName[s.topic]) : L.noTopicStep);
       }
-      if (s.step === 'owner') step(s.found ? 'Teo has written and approved his own answer on this.' : 'Teo has not written an answer on this.');
+      if (s.step === 'owner') step(s.found ? L.ownYes : L.ownNo);
       if (s.step === 'search') {
         var ul = el('ul', 'iv-hits');
         s.top.forEach(function (h) {
           var words = h.p.text.split(' ');
           var snippet = words.slice(0, 8).join(' ') + (words.length > 8 ? '...' : '');
-          ul.appendChild(el('li', null, '"' + snippet + '" ' + h.p.doc + ', ' + h.p.loc + ', score ' + h.score.toFixed(1)));
+          ul.appendChild(el('li', null, '"' + snippet + '" ' + h.p.doc + ', ' + h.p.loc + ', ' + L.score + ' ' + h.score.toFixed(1)));
         });
-        step('Searched ' + t.passages + ' approved passages (BM25). Best matches:', s.top.length ? ul : el('span', null, ' none.'));
+        step(L.searched(t.passages), s.top.length ? ul : el('span', null, L.noneFound));
       }
       if (s.step === 'scope') {
-        step('Scope check ' + (s.pass ? 'passed' : 'failed') + ': ' + Math.round(s.cover * 100) + '% of the key words are in the sources (needs ' +
-          Math.round(s.minCover * 100) + '%), best score ' + s.best.toFixed(1) + ' (needs ' + s.minBest.toFixed(1) + ')' +
-          (s.unknownName ? ', and "' + s.unknownName + '" is not in any source' : '') + '.');
+        step(L.scope(s.pass, Math.round(s.cover * 100), Math.round(s.minCover * 100), s.best.toFixed(1), s.minBest.toFixed(1), s.unknownName));
       }
-      if (s.step === 'select') step('Kept ' + s.kept + ' passage' + (s.kept === 1 ? '' : 's') + ' within ' + Math.round(s.ratio * 100) + '% of the best score, quoted word for word.');
+      if (s.step === 'select') step(L.kept(s.kept, Math.round(s.ratio * 100)));
     });
-    step('No language model was used. Nothing left this tab.');
+    step(L.noModel);
     d.appendChild(ol);
     return d;
   }
@@ -174,16 +229,16 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ROWS = 4;
   var STEP_MS = 42;
-  var READY = 'Ready. Ask about his work';
+  var READY = L.ready;
   var band = null;
   var docAt = {};
 
   function finalLabel(res) {
-    if (res.kind === 'passages') return res.items.length + ' of ' + index.n + ' passages quoted';
-    if (res.kind === 'owner') return 'Teo\'s own answer';
-    if (res.kind === 'salary' || res.kind === 'ask-teo') return 'Only Teo answers this';
-    if (res.kind === 'blocked') return 'Not a question about his work';
-    return 'Not in the sources';
+    if (res.kind === 'passages') return L.nQuoted(res.items.length, index.n);
+    if (res.kind === 'owner') return L.own;
+    if (res.kind === 'salary' || res.kind === 'ask-teo') return L.onlyTeo;
+    if (res.kind === 'blocked') return L.notWork;
+    return L.notIn;
   }
 
   // Columns fill top to bottom, so a scan column by column sweeps left to right.
@@ -227,7 +282,7 @@
     var txt = el('div', 'ask-read-txt');
     var word = el('span', 'iv-word', READY);
     txt.appendChild(word);
-    txt.appendChild(el('span', 'ask-read-sub', index.n + ' approved passages, one dot each'));
+    txt.appendChild(el('span', 'ask-read-sub', L.sub(index.n)));
     wrap.appendChild(g.el);
     wrap.appendChild(txt);
     head.appendChild(wrap);
@@ -247,10 +302,10 @@
     if (!animate) { settleAll(); finish(); return; }
     for (var k = 0; k < index.n; k++) { var d0 = g.dot(k); d0.className = ''; d0.style.removeProperty('--o'); }
     band.wrap.classList.add('is-busy');
-    word.textContent = 'Checking the question';
+    word.textContent = L.checking;
     if (!rd.search) { setTimeout(function () { settleAll(); finish(); }, 360); return; }
     setTimeout(function () {
-      word.textContent = 'Searching ' + index.n + ' passages';
+      word.textContent = L.searching(index.n);
       var col = 0;
       var timer = setInterval(function () {
         if (col > 0) for (var r = 0; r < ROWS; r++) { var prev = (col - 1) * ROWS + r; if (prev < index.n) paint(g, prev, rd); }
@@ -268,7 +323,7 @@
     g.el.setAttribute('aria-hidden', 'true');
     for (var k = 0; k < index.n; k++) paint(g, k, rd);
     p.appendChild(g.el);
-    p.appendChild(document.createTextNode(res.kind === 'passages' ? 'Quoted from Teo\'s CV and this site' : finalLabel(res)));
+    p.appendChild(document.createTextNode(res.kind === 'passages' ? L.quoted : finalLabel(res)));
     return p;
   }
 
@@ -312,7 +367,7 @@
   // hide the example, so the band stays at Ready and the input sits right under the name.
   function example() {
     var box = el('div', 'iv-ex');
-    box.appendChild(el('p', 'iv-label', 'Example'));
+    box.appendChild(el('p', 'iv-label', L.example));
     box.appendChild(el('p', 'iv-q', EXAMPLE));
     log.appendChild(box);
     if (!wide.matches) { run(EXAMPLE, box, 'quiet'); return; }

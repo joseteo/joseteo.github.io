@@ -3,6 +3,17 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  // Site root, from this script's own address, so the Spanish page in /es/ loads the same shared files.
+  var ROOT = document.currentScript && document.currentScript.src ? new URL('../', document.currentScript.src).href : '';
+  window.TeoRoot = ROOT;
+  var ES = root.lang === 'es';
+  var T = ES ? {
+    toDark: 'Cambiar al tema oscuro', toLight: 'Cambiar al tema claro', open: 'Abrir menú', close: 'Cerrar menú',
+    sending: 'Enviando...', sent: 'Gracias, tu mensaje se ha enviado.', failed: 'No se pudo enviar el mensaje. Escríbeme por correo, por favor.'
+  } : {
+    toDark: 'Switch to dark theme', toLight: 'Switch to light theme', open: 'Open menu', close: 'Close menu',
+    sending: 'Sending...', sent: 'Thanks, your message was sent.', failed: 'The message could not be sent. Please email me instead.'
+  };
 
   // Nav: hidden at the top so the first screen is fully visible, shown once the reader scrolls.
   var nav = document.getElementById('nav');
@@ -22,7 +33,7 @@
     root.setAttribute('data-theme', theme);
     if (meta) meta.setAttribute('content', theme === 'light' ? '#eceeed' : '#0e1311');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      b.setAttribute('aria-label', theme === 'light' ? T.toDark : T.toLight);
     });
   }
   applyTheme(root.getAttribute('data-theme') || 'dark');
@@ -31,6 +42,20 @@
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
       try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked */ }
+    });
+  });
+
+  // Language switch: the indicator slides to the chosen language, then the page changes, keeping the section.
+  document.querySelectorAll('.lang').forEach(function (sw) {
+    sw.addEventListener('click', function (e) {
+      var a = e.target.closest('.lang-opt');
+      if (!a || a.hasAttribute('aria-current') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      var href = a.href + (location.hash || '');
+      sw.querySelector('[aria-current]').removeAttribute('aria-current');
+      a.setAttribute('aria-current', 'page');
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { location.href = href; }, still ? 0 : 260);
     });
   });
 
@@ -54,13 +79,13 @@
   function closeMenu() {
     links.classList.remove('is-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Open menu');
+    menuBtn.setAttribute('aria-label', T.open);
   }
   menuBtn.addEventListener('click', function () {
     var open = !links.classList.contains('is-open');
     links.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.setAttribute('aria-label', open ? T.close : T.open);
   });
   links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', function (e) {
@@ -91,12 +116,12 @@
     });
   }
   if (document.getElementById('ask') && window.fetch && window.Promise) {
-    fetch('interview/chat-config.json', { cache: 'no-cache' })
+    fetch(ROOT + 'interview/chat-config.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cfg) {
         if (!cfg || cfg.enabled !== true) return null;
-        return loadScript('js/interview/retrieval.js')
-          .then(function () { return loadScript('js/interview/panel.js'); })
+        return loadScript(ROOT + 'js/interview/retrieval.js')
+          .then(function () { return loadScript(ROOT + 'js/interview/panel.js'); })
           .then(function () { return window.TeoInterview.init(); });
       })
       .catch(function () { /* the card keeps the sources list */ });
@@ -110,7 +135,7 @@
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      status.textContent = 'Sending...';
+      status.textContent = T.sending;
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       fetch(form.action, {
@@ -119,10 +144,10 @@
         body: JSON.stringify(data)
       }).then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
         .then(function (r) {
-          if (r.ok && r.j && r.j.success) { status.textContent = 'Thanks, your message was sent.'; form.reset(); }
-          else { status.textContent = 'The message could not be sent. Please email me instead.'; }
+          if (r.ok && r.j && r.j.success) { status.textContent = T.sent; form.reset(); }
+          else { status.textContent = T.failed; }
         })
-        .catch(function () { status.textContent = 'The message could not be sent. Please email me instead.'; })
+        .catch(function () { status.textContent = T.failed; })
         .then(function () { btn.disabled = false; });
     });
   }
