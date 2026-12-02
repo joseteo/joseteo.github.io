@@ -1,0 +1,41 @@
+# Interview assistant: knowledge-set checks (R-004, R-003) and the retrieval evaluation gate
+# (docs/interview-chat/DESIGN.md section 4). When chat-config.json enables the assistant, every
+# passage must also be approved by Teo (--ship). Standard library Python and Node only.
+name: interview
+
+on:
+  push:
+    paths: ["interview/**", "js/interview/**", "index.html", ".github/workflows/interview.yml"]
+  pull_request:
+    paths: ["interview/**", "js/interview/**", "index.html", ".github/workflows/interview.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Knowledge set checks
+        run: |
+          set -euo pipefail
+          if jq -e '.enabled == true' interview/chat-config.json >/dev/null; then
+            python3 -I interview/tools/check_knowledge.py --ship
+          else
+            python3 -I interview/tools/check_knowledge.py
+          fi
+
+      - name: Retrieval evaluation gate
+        run: |
+          set -euo pipefail
+          for set in dev holdout holdout2; do
+            echo "== $set"
+            node interview/tools/eval_quick.js "interview/eval/$set.jsonl"
+          done

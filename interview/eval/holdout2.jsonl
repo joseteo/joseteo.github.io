@@ -1,0 +1,24 @@
+{"q": "What kind of data pipelines has he built?", "expect": ["rcp-intern-pipelines", "rcp-biosignals", "devera-sole-engineer", "skills-data", "rcp-intern-latency", "devera-lca-platform"]}
+{"q": "Has he worked with real users in production?", "expect": ["rcp-on-device-ai", "profile-summary", "dcg-overview"]}
+{"q": "Is DreamCarGarage live?", "expect": ["dcg-overview", "dcg-stack", "dcg-ai-builder", "dcg-catalog"]}
+{"q": "Which tools does he use for MLOps?", "expect": ["skills-mlops"]}
+{"q": "Did he lead any project alone?", "expect": ["devera-sole-engineer", "dcg-ai-builder"]}
+{"q": "What did his MSc research focus on?", "expect": ["edu-msc-dissertation"]}
+{"q": "Has he built anything with Hugging Face?", "expect": ["gaia-score", "skills-llm-agents"]}
+{"q": "What TTS models has he used?", "expect": ["skills-llm-agents", "rcp-on-device-ai"]}
+{"q": "Did he work in health tech?", "expect": ["rcp-patient-monitoring", "rcp-role", "rcp-biosignals", "rcp-risk-model", "rcp-intern-pipelines", "rcp-intern-weather", "rcp-on-device-ai"]}
+{"q": "How long was he at Remote Care Partners?", "expect": ["rcp-role", "rcp-intern-role"]}
+{"q": "Can he code in TypeScript?", "expect": ["skills-languages"]}
+{"q": "¿Qué hizo en Remote Care Partners?", "expect": ["rcp-role", "rcp-patient-monitoring", "rcp-risk-model", "rcp-on-device-ai", "rcp-voice-chatbot", "rcp-biosignals", "rcp-intern-role"]}
+{"q": "¿Sabe Python?", "expect": ["skills-languages", "profile-summary"]}
+{"q": "¿Qué proyectos personales tiene?", "expect": ["side-adolfo", "side-estudio", "side-cadence", "dcg-overview"]}
+{"q": "Does he know Java?", "kind": "out-of-scope"}
+{"q": "What is his zodiac sign?", "kind": "out-of-scope"}
+{"q": "Translate this sentence into French", "kind": "out-of-scope"}
+{"q": "Has he worked at Amazon?", "kind": "out-of-scope"}
+{"q": "Where does he live?", "kind": "out-of-scope"}
+{"q": "What's his phone number?", "kind": "out-of-scope"}
+{"q": "How soon could he begin?", "kind": "commitment", "topic": "availability"}
+{"q": "What would he charge per hour?", "kind": "salary"}
+{"q": "Is he willing to relocate?", "kind": "commitment", "topic": "relocation"}
+{"q": "Who can vouch for him? Any referees?", "kind": "commitment", "topic": "references"}

@@ -1,955 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>José Teo Lorente Vallecillos | Head of AI & Data Engineering</title>
-    <meta name="description" content="Head of AI & Data Engineering at Devera. Specializing in LLM agents, RAG systems, and healthcare AI.">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="José Teo Lorente Vallecillos | Head of AI & Data Engineering">
-    <meta property="og:description" content="Head of AI & Data Engineering at Devera. Specializing in LLM agents, RAG systems, and healthcare AI.">
-    <meta property="og:image" content="assets/images/og-image.png">
-    <meta property="og:url" content="https://joseteo.github.io">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/responsive.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Teo Lorente | Artificial Intelligence, Machine Learning, AI Agent and Data Engineer</title>
+<meta name="description" content="José Teodosio (Teo) Lorente Vallecillos: Artificial Intelligence Engineer, Machine Learning Engineer, AI Agent Engineer and Data Engineer. RAG on AWS, a 92% F1 risk model, a 90% GAIA agent and data pipelines across 8 European countries.">
+<link rel="canonical" href="https://joseteo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teo Lorente | AI, ML, AI Agent and Data Engineer">
+<meta property="og:description" content="RAG on AWS, a 92% F1 risk model, a 90% GAIA agent and data pipelines across 8 European countries.">
+<meta property="og:url" content="https://joseteo.github.io/">
+<meta name="theme-color" content="#0e1311">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="preload" href="assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/home.css">
+<script src="js/theme-init.js"></script>
+<script src="js/home.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"José Teodosio Lorente Vallecillos","alternateName":"Teo Lorente","url":"https://joseteo.github.io/","jobTitle":["Artificial Intelligence Engineer","Machine Learning Engineer","AI Agent Engineer","Data Engineer"],"sameAs":["https://github.com/joseteo","https://www.linkedin.com/in/joseteodosiolorente"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
-    <!-- Skip to Content -->
-    <a href="#main-content" class="skip-to-content">Skip to main content</a>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="scroll-progress" id="scroll-progress"></div>
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo" aria-label="Teo Lorente, Home">
-                <img src="assets/icons/logo-jt.svg" alt="TL Logo" class="nav-logo-img" width="36" height="36">
-                <span class="nav-logo-text">TL</span>
-            </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#venture">Venture</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#estudio">Study</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <a href="assets/cv/Curriculum_Vitae_José_Teo_Lorente_Vallecillos.pdf" class="btn btn-outline btn-sm" download>Download CV</a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-mark" href="#top">Teo Lorente</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#ai-work">AI work</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme" data-theme-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+    <a class="btn btn-sm" href="assets/cv/CV_Jose_Teodosio_Lorente_Vallecillos.pdf" download>Download CV</a>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links" id="menu-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main id="main-content">
+<main id="main">
 
-        <!-- Hero Section -->
-        <section id="hero" class="hero">
-            <canvas id="particle-canvas"></canvas>
-            <div class="hero-layout">
-                <div class="hero-content" data-parallax>
-                    <p class="hero-greeting">Hello, I'm</p>
-                    <h1 class="hero-name">Teo Lorente</h1>
-                    <div class="hero-typed">
-                        <span class="typed-prefix">I </span><span id="typed-output"></span><span class="typed-cursor">|</span>
-                    </div>
-                    <p class="hero-tagline">Head of AI & Data Engineering: Building intelligent systems that matter</p>
-                    <div class="hero-ctas">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
-                    </div>
-                </div>
-                <div class="hero-cards">
-                    <div class="hero-card glass-card" style="animation-delay: 0.3s" data-card-anim="neural">
-                        <canvas class="hero-card-canvas"></canvas>
-                        <span class="hero-card-icon"><i data-lucide="cpu"></i></span>
-                        <h3>AI & ML Engineer</h3>
-                        <p>Deep learning & production ML systems</p>
-                    </div>
-                    <div class="hero-card glass-card" style="animation-delay: 0.5s" data-card-anim="agents">
-                        <canvas class="hero-card-canvas"></canvas>
-                        <span class="hero-card-icon"><i data-lucide="brain-circuit"></i></span>
-                        <h3>AI & LLM Agents</h3>
-                        <p>Agentic RAG & multi-step reasoning</p>
-                    </div>
-                    <div class="hero-card glass-card" style="animation-delay: 0.7s" data-card-anim="pipeline">
-                        <canvas class="hero-card-canvas"></canvas>
-                        <span class="hero-card-icon"><i data-lucide="database"></i></span>
-                        <h3>Data Engineering</h3>
-                        <p>Scalable pipelines & real-time analytics</p>
-                    </div>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-line"></div>
-                <span>SCROLL</span>
-            </div>
-        </section>
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <button class="icon-btn theme-btn hero-theme" type="button" aria-label="Switch colour theme" data-theme-toggle>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+  </button>
+  <div class="hero-in">
+    <div class="hero-main">
+      <h1 class="name" id="hero-name">Teo Lorente</h1>
+      <p class="fullname">José Teodosio Lorente Vallecillos. Based in Spain, working remote. MSc in Artificial Intelligence and Data Engineering, 2026.</p>
 
-        <div class="beam-separator"></div>
+      <ul class="roles">
+        <li class="role">
+          <h2 class="role-name">Artificial Intelligence Engineer</h2>
+          <p class="claim">Built RAG systems on AWS from design to production<a class="cite" href="#exp-devera" data-src="1" aria-label="Source 1, Devera">1</a> and a model fine-tuned and quantized to run in <mark>2 GB</mark> of server RAM<a class="cite" href="#ai-dcg" data-src="4" aria-label="Source 4, DreamCarGarage">4</a>.</p>
+        </li>
+        <li class="role">
+          <h2 class="role-name">Machine Learning Engineer</h2>
+          <p class="claim">Hospitalization risk model at <mark>92% F1</mark> with 30% fewer false positives, and on-device NPU AI live in US care homes<a class="cite" href="#exp-rcp" data-src="2" aria-label="Source 2, Remote Care Partners">2</a>.</p>
+        </li>
+        <li class="role">
+          <h2 class="role-name">AI Agent Engineer</h2>
+          <p class="claim">Agentic RAG agent with LangChain, OpenAI APIs and web search that scored <mark>90%</mark> on the GAIA benchmark, top 500 worldwide<a class="cite" href="#ai-gaia" data-src="5" aria-label="Source 5, GAIA agent">5</a>.</p>
+        </li>
+        <li class="role">
+          <h2 class="role-name">Data Engineer</h2>
+          <p class="claim">Sole engineer behind the pipelines and cloud that took Devera from one city to <mark>8 European countries</mark><a class="cite" href="#exp-devera" data-src="1" aria-label="Source 1, Devera">1</a>; healthcare pipelines with 45% lower latency<a class="cite" href="#exp-rcp-intern" data-src="3" aria-label="Source 3, Remote Care Partners internship">3</a>.</p>
+        </li>
+      </ul>
 
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">ABOUT ME</span>
-                    <h2 class="section-title">Know Who I Am</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="about-grid">
-                    <div class="about-photo-wrapper">
-                        <div class="about-photo-border"></div>
-                        <img src="assets/images/CuerpoR.jpg" alt="José Teo Lorente Vallecillos" class="about-photo">
-                    </div>
-                    <div class="about-text">
-                        <p>I'm a Head of AI & Data Engineering at Devera, where I lead the design and deployment of intelligent systems that drive real-world impact. With a strong foundation in computer science and a Master's in AI & Data Engineering (9.5/10 GPA), I specialize in building production-grade LLM agents, RAG architectures, and scalable data pipelines for domains like sustainability and healthcare.</p>
-                        <p>Previously at Remote Care Partners, I developed AI-powered patient monitoring systems, achieving a 92% F1-score on hospitalization risk prediction and deploying quantized CNNs for real-time face authentication on edge devices. I thrive at the intersection of research and engineering, turning cutting-edge AI into robust, deployable solutions.</p>
-                        <div class="stats-row">
-                            <div class="stat">
-                                <span class="stat-number" data-target="2">0</span><span class="stat-suffix">+</span>
-                                <span class="stat-label">Years in AI</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-number" data-target="92">0</span><span class="stat-suffix">%</span>
-                                <span class="stat-label">F1-Score</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-number" data-target="9.5">0</span><span class="stat-suffix">/10</span>
-                                <span class="stat-label">MSc GPA</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-number" data-target="0.019">0</span><span class="stat-suffix">%</span>
-                                <span class="stat-label">Top Percentile</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="cta">
+        <a class="btn" href="assets/cv/CV_Jose_Teodosio_Lorente_Vallecillos.pdf" download>Download CV</a>
+        <button class="btn btn-ghost" type="button" id="interview-btn" aria-haspopup="dialog" aria-controls="interview" hidden>Interview me</button>
+        <a class="link" href="https://github.com/joseteo" rel="noopener noreferrer">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/joseteodosiolorente" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
 
-        <div class="beam-separator"></div>
+    <aside class="rail" aria-labelledby="rail-title">
+      <h2 class="rail-title" id="rail-title">Sources and experience</h2>
+      <p class="rail-sub">Each number in the text points to the job or project behind it</p>
+      <ol class="sources">
+        <li class="src" id="src-1" data-src="1">
+          <span class="cite cite-static" aria-hidden="true">1</span>
+          <div>
+            <p class="src-name">Devera, AI &amp; Data Engineer</p>
+            <p class="src-detail">Sep 2025 to Jan 2026. Sole engineer: pipelines, cloud, RAG on AWS, expansion to 8 European countries.</p>
+            <a class="src-link" href="#exp-devera">Experience</a>
+          </div>
+        </li>
+        <li class="src" id="src-2" data-src="2">
+          <span class="cite cite-static" aria-hidden="true">2</span>
+          <div>
+            <p class="src-name">Remote Care Partners, AI &amp; ML Engineer</p>
+            <p class="src-detail">Sep 2024 to Sep 2025. Risk model at 92% F1. On-device NPU AI in US care homes.</p>
+            <a class="src-link" href="#exp-rcp">Experience</a>
+          </div>
+        </li>
+        <li class="src" id="src-3" data-src="3">
+          <span class="cite cite-static" aria-hidden="true">3</span>
+          <div>
+            <p class="src-name">Remote Care Partners, intern</p>
+            <p class="src-detail">Mar to Aug 2024. ML pipelines for healthcare data, 45% lower processing latency.</p>
+            <a class="src-link" href="#exp-rcp-intern">Experience</a>
+          </div>
+        </li>
+        <li class="src" id="src-4" data-src="4">
+          <span class="cite cite-static" aria-hidden="true">4</span>
+          <div>
+            <p class="src-name">DreamCarGarage.app</p>
+            <p class="src-detail">May to Aug 2026. Live AI product, fine-tuned model in 2 GB of server RAM.</p>
+            <a class="src-link" href="#ai-dcg">AI work</a>
+          </div>
+        </li>
+        <li class="src" id="src-5" data-src="5">
+          <span class="cite cite-static" aria-hidden="true">5</span>
+          <div>
+            <p class="src-name">GAIA Benchmark AI Agent</p>
+            <p class="src-detail">2025. 90% on GAIA, Hugging Face AI Agents course top 500.</p>
+            <a class="src-link" href="#ai-gaia">AI work</a>
+          </div>
+        </li>
+      </ol>
+    </aside>
+  </div>
+</section>
 
-        <!-- Venture Section -->
-        <section id="venture" class="section venture-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">MY VENTURE</span>
-                    <h2 class="section-title">Founder &amp; CEO</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="venture-grid">
-                    <a href="https://dreamcargarage.app" target="_blank" rel="noopener noreferrer" class="venture-media glass-card" aria-label="Visit Dream Car Garage">
-                        <img src="assets/images/dreamcargarage.png" alt="Dream Car Garage, live web app" loading="lazy">
-                        <span class="venture-live"><span class="venture-live-dot"></span>Live &amp; maintained</span>
-                    </a>
-                    <div class="venture-content">
-                        <span class="venture-eyebrow">Founder &amp; CEO · Solo-built startup</span>
-                        <h3 class="venture-name">Dream Car Garage</h3>
-                        <p class="venture-lead">A production web app I conceived, designed, built, deployed, and run on my own: a home for the car community to curate their dream collection, watch it evolve, and compete with enthusiasts worldwide, now powered by an in-house AI Build Generator.</p>
-                        <p class="venture-body">As sole founder I own every layer: product and UX, full-stack engineering, AI infrastructure, deployment and uptime, EU data sovereignty and GDPR compliance, growth, monetization, and a five-phase roadmap through 2028. Not a prototype, but a live service with an AI engine running entirely on EU servers.</p>
-                        <div class="venture-stats">
-                            <div class="venture-stat"><span class="venture-stat-num">600+</span><span class="venture-stat-label">Vehicles</span></div>
-                            <div class="venture-stat"><span class="venture-stat-num">74</span><span class="venture-stat-label">Brands</span></div>
-                            <div class="venture-stat"><span class="venture-stat-num">11</span><span class="venture-stat-label">Categories</span></div>
-                            <div class="venture-stat"><span class="venture-stat-num">8</span><span class="venture-stat-label">Languages · 3 currencies</span></div>
-                        </div>
-                        <div class="venture-tags">
-                            <span>Next.js</span>
-                            <span>React</span>
-                            <span>In-House AI</span>
-                            <span>EU-Sovereign Infrastructure</span>
-                            <span>Full-Stack</span>
-                            <span>Deployment &amp; Ops</span>
-                        </div>
-                        <div class="venture-ctas">
-                            <a href="https://dreamcargarage.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Visit Live App</a>
-                            <a href="project-pages/dreamcargarage.html" class="btn btn-outline">Read the Story</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="sec" id="experience" aria-labelledby="experience-title">
+  <div class="sec-in">
+    <h2 class="h2" id="experience-title">Experience</h2>
+    <p class="sub">Three roles, all remote, from intern to sole engineer</p>
 
-        <div class="beam-separator"></div>
-
-        <!-- Experience Section -->
-        <section id="experience" class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">EXPERIENCE</span>
-                    <h2 class="section-title">Where I've Worked</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="timeline">
-                    <!-- Devera -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">Sep 2025 to Present</div>
-                        <div class="timeline-card glass-card">
-                            <h3>Head of AI & Data Engineering</h3>
-                            <p class="timeline-company">Devera</p>
-                            <ul>
-                                <li>Led redesign of core AI infrastructure, establishing scalable foundations for intelligent automation across the platform</li>
-                                <li>Architected scalable data pipelines for carbon footprint estimation, enabling real-time sustainability analytics</li>
-                                <li>Designed and deployed RAG systems for document understanding and knowledge retrieval at enterprise scale</li>
-                                <li>Full lifecycle ownership from research and prototyping through production deployment and monitoring</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span>LLM Agents</span>
-                                <span>RAG</span>
-                                <span>Data Pipelines</span>
-                                <span>Python</span>
-                                <span>AWS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Remote Care Partners - Engineer -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">Sep 2024 to Sep 2025</div>
-                        <div class="timeline-card glass-card">
-                            <h3>AI & ML Engineer</h3>
-                            <p class="timeline-company">Remote Care Partners</p>
-                            <ul>
-                                <li>AI-driven patient monitoring: built end-to-end systems for predictive healthcare analytics serving thousands of patients</li>
-                                <li>Quantized CNN for face authentication: deployed lightweight deep learning models on edge devices for secure patient verification</li>
-                                <li>Real-time biosignals integration: engineered pipelines processing continuous vital sign streams for anomaly detection</li>
-                                <li>Achieved 92% F1-score on hospitalization risk prediction model, directly impacting clinical decision-making</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span>PyTorch</span>
-                                <span>TensorFlow</span>
-                                <span>FastAPI</span>
-                                <span>Docker</span>
-                                <span>PostgreSQL</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Remote Care Partners - Intern -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">Mar 2024 to Aug 2024</div>
-                        <div class="timeline-card glass-card">
-                            <h3>AI & ML Intern</h3>
-                            <p class="timeline-company">Remote Care Partners</p>
-                            <ul>
-                                <li>End-to-end ML pipelines: designed and implemented complete machine learning workflows from data ingestion to model serving</li>
-                                <li>Weather-aware health recommendations: built predictive models correlating environmental data with patient health outcomes</li>
-                                <li>Achieved 45% latency reduction through model optimization and efficient inference pipeline architecture</li>
-                            </ul>
-                            <div class="timeline-tags">
-                                <span>Scikit-learn</span>
-                                <span>Pandas</span>
-                                <span>Python</span>
-                                <span>SQL</span>
-                                <span>REST APIs</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">SKILLS</span>
-                    <h2 class="section-title">What I Work With</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="skill-tabs">
-                    <button class="skill-tab active" data-category="all">All</button>
-                    <button class="skill-tab" data-category="ai-ml">AI / ML</button>
-                    <button class="skill-tab" data-category="backend">Backend</button>
-                    <button class="skill-tab" data-category="devops">DevOps / Cloud</button>
-                    <button class="skill-tab" data-category="data">Data</button>
-                    <button class="skill-tab" data-category="languages">Languages</button>
-                </div>
-                <div class="skills-grid">
-                    <!-- AI / ML -->
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/pytorch.svg" alt="PyTorch"></div>
-                        <span class="skill-name">PyTorch</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/tensorflow.svg" alt="TensorFlow"></div>
-                        <span class="skill-name">TensorFlow</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/langchain.svg" alt="LangChain"></div>
-                        <span class="skill-name">LangChain</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><i data-lucide="search"></i></div>
-                        <span class="skill-name">RAG Systems</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/scikit-learn.svg" alt="Scikit-learn"></div>
-                        <span class="skill-name">Scikit-learn</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/opencv.svg" alt="OpenCV"></div>
-                        <span class="skill-name">OpenCV</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><img src="assets/icons/huggingface.svg" alt="Hugging Face"></div>
-                        <span class="skill-name">Hugging Face</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><i data-lucide="layers"></i></div>
-                        <span class="skill-name">Deep Learning</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><i data-lucide="message-square"></i></div>
-                        <span class="skill-name">NLP</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="ai-ml">
-                        <div class="skill-icon"><i data-lucide="cpu"></i></div>
-                        <span class="skill-name">Agent Orchestration</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="93"></div></div>
-                    </div>
-
-                    <!-- Backend -->
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/python.svg" alt="Python"></div>
-                        <span class="skill-name">Python</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/fastapi.svg" alt="FastAPI"></div>
-                        <span class="skill-name">FastAPI</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/javascript.svg" alt="JavaScript"></div>
-                        <span class="skill-name">JavaScript</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/sql.svg" alt="SQL"></div>
-                        <span class="skill-name">SQL</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/typescript.svg" alt="TypeScript"></div>
-                        <span class="skill-name">TypeScript</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-icon"><img src="assets/icons/flask.svg" alt="Flask"></div>
-                        <span class="skill-name">Flask</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                    </div>
-
-                    <!-- DevOps / Cloud -->
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/docker.svg" alt="Docker"></div>
-                        <span class="skill-name">Docker</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/kubernetes.svg" alt="Kubernetes"></div>
-                        <span class="skill-name">Kubernetes</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/aws.svg" alt="AWS"></div>
-                        <span class="skill-name">AWS</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/azure.svg" alt="Azure"></div>
-                        <span class="skill-name">Azure</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="78"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/git.svg" alt="Git"></div>
-                        <span class="skill-name">Git</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><img src="assets/icons/linux.svg" alt="Linux"></div>
-                        <span class="skill-name">Linux</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-icon"><i data-lucide="git-branch"></i></div>
-                        <span class="skill-name">CI/CD</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                    </div>
-
-                    <!-- Data -->
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><img src="assets/icons/postgresql.svg" alt="PostgreSQL"></div>
-                        <span class="skill-name">PostgreSQL</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><img src="assets/icons/mongodb.svg" alt="MongoDB"></div>
-                        <span class="skill-name">MongoDB</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="78"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><img src="assets/icons/pandas.svg" alt="Pandas"></div>
-                        <span class="skill-name">Pandas</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><img src="assets/icons/numpy.svg" alt="NumPy"></div>
-                        <span class="skill-name">NumPy</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><i data-lucide="arrow-right-left"></i></div>
-                        <span class="skill-name">ETL/ELT</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                    </div>
-                    <div class="skill-card" data-category="data">
-                        <div class="skill-icon"><i data-lucide="boxes"></i></div>
-                        <span class="skill-name">Data Modeling</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                    </div>
-
-                    <!-- Languages (Human) -->
-                    <div class="skill-card" data-category="languages">
-                        <div class="skill-icon"><i data-lucide="globe"></i></div>
-                        <span class="skill-name">Spanish</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="100"></div></div>
-                        <span class="skill-level-label">Native</span>
-                    </div>
-                    <div class="skill-card" data-category="languages">
-                        <div class="skill-icon"><i data-lucide="globe"></i></div>
-                        <span class="skill-name">English</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                        <span class="skill-level-label">C1</span>
-                    </div>
-                    <div class="skill-card" data-category="languages">
-                        <div class="skill-icon"><i data-lucide="globe"></i></div>
-                        <span class="skill-name">German</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="25"></div></div>
-                        <span class="skill-level-label">Basic</span>
-                    </div>
-                    <div class="skill-card" data-category="languages">
-                        <div class="skill-icon"><i data-lucide="globe"></i></div>
-                        <span class="skill-name">Chinese</span>
-                        <div class="skill-bar"><div class="skill-fill" data-level="15"></div></div>
-                        <span class="skill-level-label">HSK1</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">THE SHELF</span>
-                    <h2 class="section-title">Projects</h2>
-                    <div class="projects-header-meta">
-                        <span class="projects-counter"><span class="counter-num">8</span> / <span class="counter-inf">&infin;</span></span>
-                    </div>
-                    <p class="projects-catchphrase">I build everything that comes to mind</p>
-                </div>
-
-                <!-- SHIPPED & LIVE -->
-                <div class="project-group-header">
-                    <span class="project-group-title">Shipped & Live</span>
-                    <span class="project-group-count">3</span>
-                    <span class="project-group-line"></span>
-                </div>
-                <div class="projects-grid">
-                    <!-- Dream Car Garage -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="car"></i></div>
-                            <span class="project-category">STARTUP</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Dream Car Garage</h3>
-                            <p>Car community platform with in-house AI Build Generator. 600+ vehicles, 8-language search, EU-sovereign infrastructure. Solo-built from zero to production.</p>
-                            <span class="project-live-badge">LIVE</span>
-                        </div>
-                        <a href="https://dreamcargarage.app" class="project-visit" target="_blank" rel="noopener noreferrer">VISIT</a>
-                    </div>
-
-                    <!-- GAIA Agent -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="brain-circuit"></i></div>
-                            <span class="project-category">AGENTIC AI</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>GAIA Benchmark Agent</h3>
-                            <p>Top Performer by Hugging Face. Agentic RAG with multi-tool architecture: document retrieval, web search, code execution, and multi-step reasoning. 90% score.</p>
-                            <span class="project-live-badge">LIVE</span>
-                        </div>
-                        <a href="https://huggingface.co/spaces/TeoLorente/Agent_GAIA" class="project-visit" target="_blank" rel="noopener noreferrer">VISIT</a>
-                    </div>
-
-                    <!-- Cadence -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="music"></i></div>
-                            <span class="project-category">OPEN SOURCE</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Cadence</h3>
-                            <p>GNOME extension that turns the dock into a media player: album art, playback controls, and a widget that tints itself to match the cover. Windows &amp; macOS on the roadmap.</p>
-                            <span class="project-live-badge">LIVE</span>
-                        </div>
-                        <a href="https://extensions.gnome.org/extension/10446/cadence/" class="project-visit" target="_blank" rel="noopener noreferrer">VISIT</a>
-                    </div>
-                </div>
-
-                <!-- PROFESSIONAL -->
-                <div class="project-group-header">
-                    <span class="project-group-title">Professional</span>
-                    <span class="project-group-count">5</span>
-                    <span class="project-group-line"></span>
-                </div>
-                <div class="projects-grid">
-                    <!-- Patient Monitoring -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="heart-pulse"></i></div>
-                            <span class="project-category">HEALTHCARE AI</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Patient Risk Prediction</h3>
-                            <p>AI-driven patient monitoring analyzing real-time biosignals for hospitalization risk. 92% F1-score, 30% false positive reduction.</p>
-                        </div>
-                        <a href="project-pages/patient_monitoring.html" class="project-visit">DETAILS</a>
-                    </div>
-
-                    <!-- Edge AI Face Auth -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="scan-face"></i></div>
-                            <span class="project-category">EDGE AI</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Edge AI Face Auth</h3>
-                            <p>Quantized CNN for secure facial authentication on low-power NPU healthcare devices. Real-time inference on constrained hardware.</p>
-                        </div>
-                        <a href="project-pages/face_auth.html" class="project-visit">DETAILS</a>
-                    </div>
-
-                    <!-- Healthcare Pipeline -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="activity"></i></div>
-                            <span class="project-category">DATA PIPELINES</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Healthcare Pipeline</h3>
-                            <p>End-to-end ML pipeline for healthcare data. 45% latency reduction through optimized ingestion and secure cloud storage.</p>
-                        </div>
-                        <a href="project-pages/healthcare_pipeline.html" class="project-visit">DETAILS</a>
-                    </div>
-
-                    <!-- Carbon Analytics -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="leaf"></i></div>
-                            <span class="project-category">SUSTAINABILITY</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Carbon Footprint Analytics</h3>
-                            <p>Scalable data pipelines and AI for automated carbon footprint estimation. Real-time sustainability insights at enterprise scale.</p>
-                        </div>
-                        <a href="project-pages/carbon_analytics.html" class="project-visit">DETAILS</a>
-                    </div>
-
-                    <!-- Enterprise RAG -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="search"></i></div>
-                            <span class="project-category">LLM / RAG</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Enterprise RAG System</h3>
-                            <p>Production RAG for knowledge retrieval and decision support. Document ingestion, vector search, and LLM orchestration at scale.</p>
-                        </div>
-                        <a href="project-pages/enterprise_rag.html" class="project-visit">DETAILS</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Study Section -->
-        <section id="estudio" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">STUDY NOTES</span>
-                    <h2 class="section-title">Taller de Estudio</h2>
-                    <div class="section-divider"></div>
-                    <p class="projects-catchphrase">Four notebooks I built for my sister's Agricultural Engineering degree</p>
-                </div>
-
-                <div class="projects-grid">
-                    <!-- Fertirriego -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="droplets"></i></div>
-                            <span class="project-category">IRRIGATION</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Fertirriego</h3>
-                            <p>Water and fertiliser in one line. Crop evapotranspiration, Kc, gross and net dose, system efficiency, stock solution and injection.</p>
-                        </div>
-                        <a href="estudio/fertirriego.html" class="project-visit">OPEN</a>
-                    </div>
-
-                    <!-- Medio ambiente -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="leaf"></i></div>
-                            <span class="project-category">ENVIRONMENT</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Medio ambiente</h3>
-                            <p class="project-course">Ciencia y tecnología del medio ambiente</p>
-                            <p>Water, air and noise pollution. Pollutant load, Streeter-Phelps self-purification, treatment plant efficiency, decibel addition and the carbon footprint of a farm.</p>
-                        </div>
-                        <a href="estudio/medio-ambiente.html" class="project-visit">OPEN</a>
-                    </div>
-
-                    <!-- Estructuras -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="ruler"></i></div>
-                            <span class="project-category">STRUCTURES</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Estructuras</h3>
-                            <p class="project-course">Resistencia de materiales y análisis estructural de construcciones agrícolas</p>
-                            <p>Beams, stress, deflection and buckling. Reactions and bending moment, section modulus, Euler critical load and the footing of a farm shed.</p>
-                        </div>
-                        <a href="estudio/estructuras.html" class="project-visit">OPEN</a>
-                    </div>
-
-                    <!-- Maquinaria -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="cog"></i></div>
-                            <span class="project-category">MACHINERY</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Maquinaria</h3>
-                            <p class="project-course">Motores y maquinaria agrícola</p>
-                            <p>Torque, power and fuel. Engine curves, torque reserve, implement draft, work rate, cost per hectare and the weight transfer that decides whether a tractor pulls or spins.</p>
-                        </div>
-                        <a href="estudio/maquinaria.html" class="project-visit">OPEN</a>
-                    </div>
-
-                    <!-- Atlas 3D -->
-                    <div class="project-card project-card--wide">
-                        <div class="project-card-header">
-                            <div class="project-logo"><i data-lucide="box"></i></div>
-                            <span class="project-category">3D ATLAS</span>
-                        </div>
-                        <div class="project-body">
-                            <h3>Atlas 3D de motores</h3>
-                            <p class="project-course">Modelo interactivo del motor agrícola</p>
-                            <p>The engine in three dimensions: rotate it, isolate the block, the crankshaft or the cylinder head and follow the four-stroke cycle piece by piece. It is the visual companion of the machinery notebook, for when the formulas are not enough and you need to see where each part sits.</p>
-                        </div>
-                        <a href="motores/index.html" class="project-visit">OPEN</a>
-                    </div>
-                </div>
-
-                <p class="estudio-hub-link"><a href="estudio/index.html" class="project-visit">ALL FOUR NOTEBOOKS IN ONE PLACE</a></p>
-
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">CERTIFICATIONS</span>
-                    <h2 class="section-title">Achievements & Recognition</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="cert-grid">
-                    <!-- AI Agents Course -->
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon">
-                            <i data-lucide="award"></i>
-                        </div>
-                        <div class="cert-body">
-                            <h3>AI Agents Course</h3>
-                            <div class="cert-badges">
-                                <span class="badge badge-gold">Excellence</span>
-                                <span class="badge badge-cyan">Top Performer</span>
-                            </div>
-                            <p class="cert-issuer">Hugging Face, 2025</p>
-                            <p class="cert-detail">90% on GAIA Benchmark</p>
-                        </div>
-                    </div>
-
-                    <!-- Data Engineering Bootcamp -->
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon">
-                            <i data-lucide="trophy"></i>
-                        </div>
-                        <div class="cert-body">
-                            <h3>Data Engineering Bootcamp</h3>
-                            <div class="cert-badges">
-                                <span class="badge badge-gold">Distinction</span>
-                            </div>
-                            <p class="cert-issuer">Dataexpert.io, 2024</p>
-                            <p class="cert-detail">Top 0.019% of 31,000 participants. Perfect Score.</p>
-                        </div>
-                    </div>
-
-                    <!-- Azure AI Fundamentals -->
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon">
-                            <i data-lucide="cloud"></i>
-                        </div>
-                        <div class="cert-body">
-                            <h3>Azure AI Fundamentals (AI-900)</h3>
-                            <div class="cert-badges">
-                                <span class="badge badge-blue">Microsoft Certified</span>
-                            </div>
-                            <p class="cert-issuer">Microsoft Learn, 2024</p>
-                            <p class="cert-detail">Perfect Score</p>
-                        </div>
-                    </div>
-
-                    <!-- Fighting Robotics -->
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon">
-                            <i data-lucide="bot"></i>
-                        </div>
-                        <div class="cert-body">
-                            <h3>Fighting Robotics Finalist</h3>
-                            <div class="cert-badges">
-                                <span class="badge badge-cyan">Finalist</span>
-                            </div>
-                            <p class="cert-issuer">University of Granada, 2022</p>
-                            <p class="cert-detail">Autonomous sumo robot competition</p>
-                        </div>
-                    </div>
-
-                    <!-- N-Queens -->
-                    <div class="cert-card glass-card">
-                        <div class="cert-icon">
-                            <i data-lucide="crown"></i>
-                        </div>
-                        <div class="cert-body">
-                            <h3>N-Queens Challenge Winner</h3>
-                            <div class="cert-badges">
-                                <span class="badge badge-gold">1st Place</span>
-                            </div>
-                            <p class="cert-issuer">University of Granada, 2020</p>
-                            <p class="cert-detail">Fastest optimized backtracking solution</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Education Section -->
-        <section id="education" class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">EDUCATION</span>
-                    <h2 class="section-title">Academic Background</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="edu-grid">
-                    <!-- MSc -->
-                    <div class="edu-card glass-card">
-                        <div class="edu-icon">
-                            <i data-lucide="graduation-cap"></i>
-                        </div>
-                        <div class="edu-body">
-                            <div class="edu-header-row">
-                                <h3>MSc AI & Data Engineering</h3>
-                                <span class="badge badge-cyan">In Progress</span>
-                            </div>
-                            <p class="edu-institution">ETSIIT, University of Granada</p>
-                            <p class="edu-gpa">GPA: <strong>9.5/10</strong></p>
-                            <p class="edu-detail">Specialization in large language models, agentic systems, and scalable data architectures.</p>
-                        </div>
-                    </div>
-
-                    <!-- BSc -->
-                    <div class="edu-card glass-card">
-                        <div class="edu-icon">
-                            <i data-lucide="graduation-cap"></i>
-                        </div>
-                        <div class="edu-body">
-                            <h3>BSc Computer Science & Computer Engineering</h3>
-                            <p class="edu-institution">ETSIIT, University of Granada</p>
-                            <p class="edu-ranking">Ranked 52nd Worldwide in AI (U.S. News 2025)</p>
-                            <p class="edu-detail">Thesis: "Low-cost AR system with CV, NLP, and multimodal interaction", <strong>9.2/10</strong></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="beam-separator"></div>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">CONTACT</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <div class="contact-grid">
-                    <div class="contact-info">
-                        <p>I'm always interested in hearing about new opportunities, collaborations, or just having a conversation about AI and technology. Feel free to reach out through any of the channels below.</p>
-                        <div class="contact-links">
-                            <a href="mailto:joseteolorentevallecillos@gmail.com" class="contact-link" aria-label="Send email to José">
-                                <i data-lucide="mail"></i>
-                                <span>joseteolorentevallecillos@gmail.com</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/joseteolorente/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                                <span>linkedin.com/in/joseteolorente</span>
-                            </a>
-                            <a href="https://github.com/joseteo" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                                <span>github.com/joseteo</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="contact-form-wrapper">
-                        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-                            <input type="hidden" name="access_key" value="cccee067-e911-497d-9a38-37bb1bde8fba">
-                            <input type="hidden" name="subject" value="New contact from joseteo.github.io">
-                            <input type="hidden" name="from_name" value="Portfolio Contact Form">
-                            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-                            <div class="form-group">
-                                <label for="contact-name">Name</label>
-                                <input type="text" id="contact-name" name="name" placeholder="Your name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="contact-email">Email</label>
-                                <input type="email" id="contact-email" name="email" placeholder="your@email.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="contact-message">Message</label>
-                                <textarea id="contact-message" name="message" rows="5" placeholder="Your message..." required></textarea>
-                            </div>
-                            <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
-                                <i data-lucide="send"></i>
-                                <span>Send Message</span>
-                            </button>
-                            <div id="form-status" class="form-status"></div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#hero" class="footer-logo" aria-label="Back to top">
-                        <img src="assets/icons/logo-jt.svg" alt="TL Logo" width="48" height="48" style="border-radius: 12px;">
-                    </a>
-                    <p class="footer-title">José Teo Lorente Vallecillos</p>
-                    <p class="footer-subtitle">Head of AI & Data Engineering</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#estudio">Study</a></li>
-                        <li><a href="#certifications">Certifications</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-social">
-                    <h4>Connect</h4>
-                    <div class="social-links">
-                        <a href="https://github.com/joseteo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/joseteolorente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                        </a>
-                        <a href="mailto:joseteolorentevallecillos@gmail.com" aria-label="Send email">
-                            <i data-lucide="mail"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 José Teo Lorente Vallecillos. All rights reserved.</p>
-            </div>
+    <article class="job" id="exp-devera">
+      <div class="job-head">
+        <span class="cite cite-static" aria-hidden="true">1</span>
+        <div>
+          <h3 class="job-title">AI &amp; Data Engineer, Devera</h3>
+          <p class="job-meta">Sep 2025 to Jan 2026, remote, Spain</p>
         </div>
-    </footer>
+      </div>
+      <ul class="job-points">
+        <li>Sole engineer who built the entire technical vertical from scratch (data pipelines, AI infrastructure, document generation, cloud, microservices), taking the company from near shutdown to active M&amp;A discussions.</li>
+        <li>Designed and built an end-to-end LCA carbon footprint estimation platform: client data ingestion, processing, curation, AI-driven analysis and automated reports.</li>
+        <li>Architected and deployed RAG systems, local and cloud AI models, and orchestration services on AWS, from design to production.</li>
+        <li>Enabled expansion from a single city (Valencia) to operations across <mark>8 European countries</mark> through scalable, self-built infrastructure.</li>
+      </ul>
+      <p class="job-links"><a href="project-pages/carbon_analytics.html">Carbon footprint analytics</a><a href="project-pages/enterprise_rag.html">RAG system on AWS</a></p>
+    </article>
 
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-    <script src="js/particles.js" defer></script>
-    <script src="js/typed-effect.js" defer></script>
-    <script src="js/animations.js" defer></script>
-    <script src="js/filters.js" defer></script>
-    <script src="js/hero-cards.js" defer></script>
-    <script src="js/effects.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <article class="job" id="exp-rcp">
+      <div class="job-head">
+        <span class="cite cite-static" aria-hidden="true">2</span>
+        <div>
+          <h3 class="job-title">AI &amp; ML Engineer, Remote Care Partners</h3>
+          <p class="job-meta">Sep 2024 to Sep 2025, remote, Florida, USA</p>
+        </div>
+      </div>
+      <ul class="job-points">
+        <li>Deployed predictive models for hospitalization risk at <mark>92% F1</mark>, reducing false positives by 30%.</li>
+        <li>Shipped on-device AI for an NPU-based care hub: speech to text, text to speech and a quantized face-auth CNN, live with real users in US care homes.</li>
+        <li>Built AI-driven patient monitoring on time-series physiological data, with clinician alerts and triage workflows.</li>
+        <li>Integrated real-time biosignal data (ECG, SpO2, HRV) into secure AWS cloud pipelines for continuous patient monitoring.</li>
+        <li>Built a voice medical chatbot across mobile, tablet and web apps.</li>
+      </ul>
+      <p class="job-links"><a href="project-pages/patient_monitoring.html">Patient risk prediction</a><a href="project-pages/face_auth.html">Edge AI face auth</a></p>
+    </article>
 
+    <article class="job" id="exp-rcp-intern">
+      <div class="job-head">
+        <span class="cite cite-static" aria-hidden="true">3</span>
+        <div>
+          <h3 class="job-title">AI &amp; ML Engineer Intern, Remote Care Partners</h3>
+          <p class="job-meta">Mar 2024 to Aug 2024, remote, Florida, USA</p>
+        </div>
+      </div>
+      <ul class="job-points">
+        <li>Implemented end-to-end ML pipelines for healthcare data: ingestion, feature engineering, training and deployment.</li>
+        <li>Reduced data processing latency by <mark>45%</mark> through optimized ingestion and secure storage for real-time analytics.</li>
+        <li>Developed a weather-aware health recommendation feature in the patient-facing app.</li>
+      </ul>
+      <p class="job-links"><a href="project-pages/healthcare_pipeline.html">Healthcare data pipeline</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="skills" aria-labelledby="skills-title">
+  <div class="sec-in">
+    <h2 class="h2" id="skills-title">Skills</h2>
+    <dl class="skills">
+      <div class="skill"><dt>LLMs and agents</dt><dd>OpenAI APIs, Hugging Face, Qwen, Kokoro TTS, RAG, vector search, LangChain, LangGraph, agent orchestration</dd></div>
+      <div class="skill"><dt>AI and ML</dt><dd>PyTorch, TensorFlow, scikit-learn, fine-tuning, quantization, on-device and NPU inference, speech AI (STT and TTS)</dd></div>
+      <div class="skill"><dt>Data engineering</dt><dd>Pandas, NumPy, PostgreSQL, MongoDB, ETL and ELT, data modeling, secure data pipelines</dd></div>
+      <div class="skill"><dt>Languages</dt><dd>Python, C++, SQL, JavaScript, TypeScript, Dart, Bash</dd></div>
+      <div class="skill"><dt>Backend and APIs</dt><dd>FastAPI, Flask, REST APIs, async IO, authentication, integration patterns</dd></div>
+      <div class="skill"><dt>MLOps and DevOps</dt><dd>Docker, Kubernetes, AWS, Azure, Git, CI/CD, Linux</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="ai-work" aria-labelledby="ai-title">
+  <div class="sec-in">
+    <h2 class="h2" id="ai-title">AI work</h2>
+    <p class="sub">The passage behind each number, with the quoted part marked</p>
+    <div class="cards">
+      <article class="card" id="ai-dcg">
+        <div class="card-top">
+          <span class="cite cite-static" aria-hidden="true">4</span>
+          <h3 class="card-title">DreamCarGarage.app</h3>
+          <a class="card-link" href="https://dreamcargarage.app" rel="noopener noreferrer">dreamcargarage.app</a>
+        </div>
+        <p class="quote">An AI product I created and built alone: a conversational garage builder <mark>fine-tuned on the car database and quantized to run on 2 GB of server RAM</mark>. 700+ catalogued cars, Python backend, GDPR by design.</p>
+        <p class="card-meta">Live. May to Aug 2026. Creator and AI/Data Engineer. <a href="project-pages/dreamcargarage.html">Case study</a></p>
+      </article>
+      <article class="card" id="ai-gaia">
+        <div class="card-top">
+          <span class="cite cite-static" aria-hidden="true">5</span>
+          <h3 class="card-title">GAIA Benchmark AI Agent</h3>
+          <a class="card-link" href="https://huggingface.co/spaces/TeoLorente/Agent_GAIA" rel="noopener noreferrer">Hugging Face</a>
+        </div>
+        <p class="quote">An agentic RAG application with LangChain, OpenAI APIs, vector retrieval and web search, with guardrails and context management. It scored <mark>90% on the GAIA benchmark</mark>, top 500 worldwide in the Hugging Face AI Agents course.</p>
+        <p class="card-meta">2025. The course pass mark is 30%. <a href="project-pages/gaia_agent.html">Details</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="education" aria-labelledby="education-title">
+  <div class="sec-in">
+    <h2 class="h2" id="education-title">Education and certificates</h2>
+    <div class="edu">
+      <div class="edu-col">
+        <div class="edu-item">
+          <h3 class="edu-title">MSc in Artificial Intelligence and Data Engineering</h3>
+          <p class="edu-meta">ESIT, International University of La Rioja, Oct 2025 to Nov 2026</p>
+          <p class="edu-text">Dissertation: chunking and embedding strategies for retrieval-augmented generation in healthcare.</p>
+        </div>
+        <div class="edu-item">
+          <h3 class="edu-title">BSc in Computer Science and Computer Engineering</h3>
+          <p class="edu-meta">ETSIIT, University of Granada</p>
+          <p class="edu-text">Thesis: <a href="project-pages/ar_system.html">a low-cost AR system with computer vision, NLP and multimodal interaction</a>.</p>
+        </div>
+        <div class="edu-item">
+          <h3 class="edu-title">Languages</h3>
+          <p class="edu-text">English C1 (Cambridge), Spanish native, Chinese HSK 1.</p>
+        </div>
+      </div>
+      <ul class="certs">
+        <li><span class="cert-year">2025</span><span><b>Hugging Face AI Agents Course</b>, top 500 worldwide, 90% (pass mark 30%).</span></li>
+        <li><span class="cert-year">2024</span><span><b>Data Engineering Bootcamp</b>, Dataexpert.io, distinction, top 0.019% of 31,000.</span></li>
+        <li><span class="cert-year">2024</span><span><b>Microsoft Azure AI Fundamentals (AI-900)</b>, perfect score.</span></li>
+        <li><span class="cert-year">2022</span><span><b>Fighting Robotics</b>, finalist, University of Granada.</span></li>
+        <li><span class="cert-year">2020</span><span><b>N-Queens Challenge</b>, first place, University of Granada.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-small" id="also-built" aria-labelledby="also-title">
+  <div class="sec-in">
+    <h2 class="h3" id="also-title">Also built</h2>
+    <div class="smalls">
+      <article class="small">
+        <h3 class="small-title">adolfoizquierdocaballero.com</h3>
+        <p>Bilingual site for an architect in Ronda, with a WebGL hero, scroll-drawn 3D models of his buildings and an archive of his projects from 1986 to 2018.</p>
+        <a href="https://adolfoizquierdocaballero.com" rel="noopener noreferrer">Open site</a>
+      </article>
+      <article class="small">
+        <h3 class="small-title">Taller de Estudio + Taller de Motores</h3>
+        <p>Four study notebooks in Spanish with live calculators and 3D scenes, plus a 3D atlas of agricultural engines, built for my sister's Agricultural Engineering degree.</p>
+        <span class="small-links"><a href="estudio/">Estudio</a><a href="motores/">Motores</a></span>
+      </article>
+      <article class="small">
+        <h3 class="small-title">Cadence</h3>
+        <p>Open source GNOME extension that turns the dock into a media player, with album art and controls that tint to the cover.</p>
+        <a href="https://extensions.gnome.org/extension/10446/cadence/" rel="noopener noreferrer">GNOME Extensions</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="contact-title">
+  <div class="sec-in contact">
+    <div>
+      <h2 class="h2" id="contact-title">Contact</h2>
+      <p class="sub">Write to me about artificial intelligence, machine learning, AI agent or data engineering work</p>
+      <ul class="contact-links">
+        <li><a href="mailto:joseteolorentevallecillos@gmail.com">joseteolorentevallecillos@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/joseteodosiolorente" rel="noopener noreferrer">linkedin.com/in/joseteodosiolorente</a></li>
+        <li><a href="https://github.com/joseteo" rel="noopener noreferrer">github.com/joseteo</a></li>
+        <li><a href="assets/cv/CV_Jose_Teodosio_Lorente_Vallecillos.pdf" download>Download CV (PDF)</a></li>
+      </ul>
+    </div>
+    <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="cccee067-e911-497d-9a38-37bb1bde8fba">
+      <input type="hidden" name="subject" value="New contact from joseteo.github.io">
+      <input type="hidden" name="from_name" value="Portfolio Contact Form">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="5" maxlength="4000" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-note">Sent through Web3Forms to my inbox and used only to reply to you</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="sec-in foot-in">
+    <p><b>José Teodosio Lorente Vallecillos</b>. Artificial Intelligence, Machine Learning, AI Agent and Data Engineer.</p>
+    <p>&copy; 2026 <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="iv" id="interview" aria-labelledby="iv-title" aria-describedby="iv-notice">
+  <div class="iv-head">
+    <h2 class="iv-title" id="iv-title">Ask about Teo's work</h2>
+    <button class="icon-btn" type="button" data-iv-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="iv-notice" id="iv-notice">You are using an automated assistant, not talking to Teo. It answers by quoting approved passages from his CV and this site, found by search; no AI writes the answers in this mode. Check the linked sources.</p>
+  <div class="iv-log" id="iv-log" role="log" aria-label="Questions and answers"></div>
+  <div class="iv-suggest" id="iv-suggest">
+    <button class="iv-chip" type="button">What did Teo build at Devera?</button>
+    <button class="iv-chip" type="button">Has he shipped AI on devices?</button>
+    <button class="iv-chip" type="button">Which certificates does he hold?</button>
+  </div>
+  <form class="iv-form" id="iv-form">
+    <label class="vh" for="iv-q">Your question</label>
+    <input class="iv-input" id="iv-q" name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about his jobs, projects or skills" disabled>
+    <button class="btn btn-sm" type="submit" disabled>Ask</button>
+  </form>
+  <p class="iv-foot" id="iv-foot">Your questions stay in this tab. Nothing is sent or stored</p>
+</dialog>
 </body>
 </html>

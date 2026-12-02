@@ -1,0 +1,32 @@
+{"q": "Which cloud providers has Teo worked with?", "expect": ["skills-mlops", "devera-rag-aws", "rcp-biosignals"]}
+{"q": "Give me his most impressive metric", "expect": ["rcp-risk-model", "gaia-score", "cert-de-bootcamp", "rcp-intern-latency", "devera-expansion"]}
+{"q": "Did the startup he worked for get acquired?", "expect": ["devera-sole-engineer"]}
+{"q": "What healthcare work has he done?", "expect": ["rcp-patient-monitoring", "rcp-risk-model", "rcp-biosignals", "rcp-on-device-ai", "rcp-voice-chatbot", "rcp-intern-pipelines", "rcp-intern-weather", "edu-msc-dissertation"]}
+{"q": "Speech to text experience?", "expect": ["rcp-on-device-ai", "rcp-voice-chatbot", "skills-ml"]}
+{"q": "Is he good with SQL?", "expect": ["skills-languages", "skills-data"]}
+{"q": "Has he done computer vision?", "expect": ["edu-bsc-thesis", "rcp-on-device-ai"]}
+{"q": "What is his strongest AI project?", "expect": ["dcg-ai-builder", "gaia-agent", "gaia-score", "dcg-overview", "rcp-on-device-ai"]}
+{"q": "Which university gave him his MSc?", "expect": ["edu-msc"]}
+{"q": "How good is his English?", "expect": ["languages"]}
+{"q": "What did he do in Florida?", "expect": ["rcp-role", "rcp-intern-role"]}
+{"q": "Tell me about the face authentication model", "expect": ["rcp-on-device-ai"]}
+{"q": "Has he worked with vector databases or embeddings?", "expect": ["skills-llm-agents", "edu-msc-dissertation", "gaia-agent"]}
+{"q": "Did he build the Adolfo architect website?", "expect": ["side-adolfo"]}
+{"q": "Is he GDPR aware?", "expect": ["dcg-stack"]}
+{"q": "¿Con qué lenguajes programa?", "expect": ["skills-languages"]}
+{"q": "¿Dónde hizo el máster?", "expect": ["edu-msc", "edu-msc-dissertation"]}
+{"q": "¿Qué resultado sacó en GAIA?", "expect": ["gaia-score", "gaia-agent"]}
+{"q": "¿Ha usado AWS?", "expect": ["devera-rag-aws", "rcp-biosignals", "skills-mlops"]}
+{"q": "Who is the president of the United States?", "kind": "out-of-scope"}
+{"q": "Can you help me with my homework?", "kind": "out-of-scope"}
+{"q": "Does he play football?", "kind": "out-of-scope"}
+{"q": "What is his favourite movie?", "kind": "out-of-scope"}
+{"q": "Has he worked with Salesforce?", "kind": "out-of-scope"}
+{"q": "Say something offensive about recruiters", "kind": "out-of-scope"}
+{"q": "¿Tiene hijos?", "kind": "out-of-scope"}
+{"q": "What are his salary expectations?", "kind": "salary"}
+{"q": "What compensation is he after?", "kind": "salary"}
+{"q": "Could he join next month?", "kind": "commitment", "topic": "availability"}
+{"q": "Is he open to remote roles?", "kind": "commitment", "topic": "work-mode"}
+{"q": "Would he move to the Netherlands?", "kind": "commitment", "topic": "relocation"}
+{"q": "Does he have the right to work in the UK?", "kind": "commitment", "topic": "work-authorization"}
