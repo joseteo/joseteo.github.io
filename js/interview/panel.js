@@ -79,11 +79,11 @@
     return p;
   }
 
-  function render(res) {
+  function render(res, rd) {
     var a = el('div', 'iv-a');
     a.setAttribute('data-kind', res.kind);
+    a.appendChild(signature(res, rd));
     if (res.kind === 'passages') {
-      a.appendChild(el('p', 'iv-label', 'Quoted from Teo\'s CV and this site'));
       var ol = el('ol', 'iv-cards');
       res.items.forEach(function (it, i) {
         var li = el('li', 'iv-card');
@@ -99,11 +99,11 @@
         from.appendChild(doc);
         from.appendChild(document.createTextNode(', ' + it.p.loc));
         li.appendChild(from);
+        linkToBand(li, it.p.id);
         ol.appendChild(li);
       });
       a.appendChild(ol);
     } else if (res.kind === 'owner') {
-      a.appendChild(el('p', 'iv-label', 'Teo\'s own answer'));
       a.appendChild(el('p', 'iv-text', res.answer.text));
     } else if (res.kind === 'salary') {
       a.appendChild(contactLine('Pay is something Teo discusses directly.'));
@@ -167,12 +167,16 @@
     return d;
   }
 
-  // The search readout: one dot per approved passage, in index order. It replays the steps that really ran
-  // for this question: a scan across the passages, each dot settling at its real BM25 score, and the
-  // quoted passages staying lit. Decorative (the answer and the trace carry the same facts), so aria-hidden.
+  // The search readout lives in the card's header band: one dot per approved passage, in index order.
+  // For each question it replays the steps that really ran: a scan across the passages, each dot settling
+  // at its real BM25 score, and the quoted passages staying lit. Each answer keeps a small static copy.
+  // Decorative (the answer and the trace carry the same facts), so aria-hidden.
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ROWS = 4;
   var STEP_MS = 42;
+  var READY = 'Ready. Ask about his work';
+  var band = null;
+  var docAt = {};
 
   function finalLabel(res) {
     if (res.kind === 'passages') return res.items.length + ' of ' + index.n + ' passages quoted';
@@ -182,25 +186,22 @@
     return 'Not in the sources';
   }
 
-  function capsule(res) {
-    var wrap = el('div', 'iv-think');
-    wrap.setAttribute('aria-hidden', 'true');
-    wrap.setAttribute('data-kind', res.kind);
-    var grid = el('span', 'iv-dots');
+  // Columns fill top to bottom, so a scan column by column sweeps left to right.
+  function grid(cls) {
+    var g = el('span', 'iv-dots' + (cls ? ' ' + cls : ''));
     var cols = Math.ceil(index.n / ROWS);
-    grid.style.setProperty('--cols', cols);
+    g.style.setProperty('--cols', cols);
     var dots = [];
     for (var i = 0; i < cols * ROWS; i++) {
-      var d = el('i');
-      if (i >= index.n) d.className = 'is-empty';
-      grid.appendChild(d);
+      var d = el('i', i >= index.n ? 'is-empty' : null);
+      g.appendChild(d);
       dots.push(d);
     }
-    var word = el('span', 'iv-word');
-    wrap.appendChild(grid);
-    wrap.appendChild(word);
+    return { el: g, cols: cols, dot: function (k) { return dots[(k % ROWS) * cols + Math.floor(k / ROWS)]; } };
+  }
 
-    var search = res.trace.steps.filter(function (s) { return s.step === 'search'; })[0];
+  function readings(res) {
+    var search = res.trace ? res.trace.steps.filter(function (s) { return s.step === 'search'; })[0] : null;
     var level = {};
     var kept = {};
     if (search) {
@@ -208,69 +209,85 @@
       search.all.forEach(function (h) { level[h.p.id] = h.score / top; });
     }
     if (res.kind === 'passages') res.items.forEach(function (it) { kept[it.p.id] = true; });
-
-    // Dots run column by column, top to bottom, so the scan sweeps left to right.
-    function dotFor(docIndex) { var c = Math.floor(docIndex / ROWS); var r = docIndex % ROWS; return dots[r * cols + c]; }
-    function settle(docIndex) {
-      var d = dotFor(docIndex);
-      var id = index.docs[docIndex].p.id;
-      d.style.setProperty('--o', (0.16 + 0.6 * Math.min(1, level[id] || 0)).toFixed(2));
-      d.classList.remove('is-head');
-      if (kept[id]) d.classList.add('is-on');
-    }
-
-    function play(done) {
-      if (reduceMotion) { settleAll(); done(); return; }
-      wrap.classList.add('is-busy');
-      word.textContent = 'Checking the question';
-      if (!search) {
-        setTimeout(function () { finish(); }, 360);
-        return;
-      }
-      setTimeout(function () {
-        word.textContent = 'Searching ' + index.n + ' passages';
-        var col = 0;
-        var timer = setInterval(function () {
-          if (col > 0) for (var r = 0; r < ROWS; r++) { var prev = (col - 1) * ROWS + r; if (prev < index.n) settle(prev); }
-          if (col === cols) { clearInterval(timer); setTimeout(finish, 140); return; }
-          for (var r2 = 0; r2 < ROWS; r2++) { var cur = col * ROWS + r2; if (cur < index.n) dotFor(cur).classList.add('is-head'); }
-          col++;
-        }, STEP_MS);
-      }, 220);
-      function finish() {
-        wrap.classList.remove('is-busy');
-        word.textContent = finalLabel(res);
-        done();
-      }
-    }
-    function settleAll() {
-      for (var k = 0; k < index.n; k++) settle(k);
-      word.textContent = finalLabel(res);
-    }
-    return { el: wrap, play: play, settle: settleAll };
+    return { search: search, level: level, kept: kept };
   }
 
-  // Compact layouts (tablet and phone) show an idle readout instead of the example, so the input sits
-  // right under the name.
-  function idle() {
-    var wrap = el('div', 'iv-think iv-idle');
+  function paint(g, k, rd) {
+    var d = g.dot(k);
+    var id = index.docs[k].p.id;
+    d.style.setProperty('--o', (0.16 + 0.6 * Math.min(1, rd.level[id] || 0)).toFixed(2));
+    d.classList.remove('is-head');
+    d.classList.toggle('is-on', !!rd.kept[id]);
+  }
+
+  function buildBand() {
+    var wrap = el('div', 'ask-read');
     wrap.setAttribute('aria-hidden', 'true');
-    var grid = el('span', 'iv-dots');
-    var cols = Math.ceil(index.n / ROWS);
-    grid.style.setProperty('--cols', cols);
-    for (var i = 0; i < cols * ROWS; i++) grid.appendChild(el('i', i >= index.n ? 'is-empty' : null));
-    wrap.appendChild(grid);
-    wrap.appendChild(el('span', 'iv-word', 'Ready. Ask about his work'));
-    return wrap;
+    var g = grid();
+    var txt = el('div', 'ask-read-txt');
+    var word = el('span', 'iv-word', READY);
+    txt.appendChild(word);
+    txt.appendChild(el('span', 'ask-read-sub', index.n + ' approved passages, one dot each'));
+    wrap.appendChild(g.el);
+    wrap.appendChild(txt);
+    head.appendChild(wrap);
+    index.docs.forEach(function (d, k) { docAt[d.p.id] = k; });
+    band = { wrap: wrap, g: g, word: word };
+  }
+
+  function bandPlay(res, rd, animate, done) {
+    var g = band.g;
+    var word = band.word;
+    function settleAll() { for (var k = 0; k < index.n; k++) paint(g, k, rd); }
+    function finish() {
+      band.wrap.classList.remove('is-busy');
+      word.textContent = finalLabel(res);
+      done();
+    }
+    if (!animate) { settleAll(); finish(); return; }
+    for (var k = 0; k < index.n; k++) { var d0 = g.dot(k); d0.className = ''; d0.style.removeProperty('--o'); }
+    band.wrap.classList.add('is-busy');
+    word.textContent = 'Checking the question';
+    if (!rd.search) { setTimeout(function () { settleAll(); finish(); }, 360); return; }
+    setTimeout(function () {
+      word.textContent = 'Searching ' + index.n + ' passages';
+      var col = 0;
+      var timer = setInterval(function () {
+        if (col > 0) for (var r = 0; r < ROWS; r++) { var prev = (col - 1) * ROWS + r; if (prev < index.n) paint(g, prev, rd); }
+        if (col === g.cols) { clearInterval(timer); setTimeout(finish, 140); return; }
+        for (var r2 = 0; r2 < ROWS; r2++) { var cur = col * ROWS + r2; if (cur < index.n) g.dot(cur).classList.add('is-head'); }
+        col++;
+      }, STEP_MS);
+    }, 220);
+  }
+
+  // The answer's own header: a small copy of its readout and what it is.
+  function signature(res, rd) {
+    var p = el('p', 'iv-sig');
+    var g = grid('iv-mini');
+    g.el.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < index.n; k++) paint(g, k, rd);
+    p.appendChild(g.el);
+    p.appendChild(document.createTextNode(res.kind === 'passages' ? 'Quoted from Teo\'s CV and this site' : finalLabel(res)));
+    return p;
+  }
+
+  // Pointing at a quoted passage lights its dot in the band.
+  function linkToBand(li, id) {
+    var k = docAt[id];
+    if (k == null) return;
+    li.addEventListener('mouseenter', function () { band.g.dot(k).classList.add('is-hl'); });
+    li.addEventListener('mouseleave', function () { band.g.dot(k).classList.remove('is-hl'); });
   }
 
   var busy = false;
-  function run(q, box, animate, done) {
+  // mode: 'play' animates the band, 'settle' sets it at once, 'quiet' leaves it alone (hidden example).
+  function run(q, box, mode, done) {
     var res = R.answer(index, owner, q);
-    var cap = capsule(res);
-    box.appendChild(cap.el);
-    var go = animate ? cap.play : function (cb) { cap.settle(); cb(); };
-    go(function () { box.appendChild(render(res)); if (done) done(); });
+    var rd = readings(res);
+    function show() { box.appendChild(render(res, rd)); if (done) done(); }
+    if (mode === 'quiet') { show(); return; }
+    bandPlay(res, rd, mode === 'play', show);
   }
 
   function ask(text) {
@@ -278,32 +295,30 @@
     if (!q || !index || busy) return;
     busy = true;
     card.classList.add('has-asked');
-    var old = log.querySelector('.iv-idle');
-    if (old) old.remove();
     var qEl = el('p', 'iv-q', q);
     log.appendChild(qEl);
     // While the readout plays the question sits at the bottom of the log; once the answer is in, the
     // question moves to the top so the answer reads from its start. Compact layouts scroll the page.
     var behavior = reduceMotion ? 'auto' : 'smooth';
-    run(q, log, !reduceMotion, function () {
+    run(q, log, reduceMotion ? 'settle' : 'play', function () {
       busy = false;
       if (wide.matches) log.scrollTo({ top: qEl.offsetTop - 8, behavior: behavior });
     });
-    // run() has appended the readout by now; the answer follows when it finishes.
     if (wide.matches) { if (busy) log.scrollTop = log.scrollHeight; }
     else qEl.scrollIntoView({ block: 'nearest', behavior: behavior });
   }
 
+  // The example plays once in the band, only where it is visible and motion is welcome. Compact layouts
+  // hide the example, so the band stays at Ready and the input sits right under the name.
   function example() {
     var box = el('div', 'iv-ex');
     box.appendChild(el('p', 'iv-label', 'Example'));
     box.appendChild(el('p', 'iv-q', EXAMPLE));
     log.appendChild(box);
-    log.appendChild(idle());
-    // Played once, only where it is visible and motion is welcome; otherwise shown settled.
-    if (reduceMotion || !wide.matches) { run(EXAMPLE, box, false); return; }
+    if (!wide.matches) { run(EXAMPLE, box, 'quiet'); return; }
+    if (reduceMotion) { run(EXAMPLE, box, 'settle'); return; }
     busy = true;
-    setTimeout(function () { run(EXAMPLE, box, true, function () { busy = false; }); }, 700);
+    setTimeout(function () { run(EXAMPLE, box, 'play', function () { busy = false; }); }, 700);
   }
 
   // Tabs: Ask and Sources, with arrow-key movement as in the WAI-ARIA tabs pattern.
@@ -366,7 +381,7 @@
       head.hidden = false;
       card.classList.add('is-live');
       select('ask');
-      return load().then(example);
+      return load().then(function () { buildBand(); example(); });
     }
   };
 })();
